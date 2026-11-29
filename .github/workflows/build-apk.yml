@@ -24,10 +24,12 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Install Android SDK
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
-      - name: Extract Android project
+      - name: Extract project
         run: |
           unzip -o My_Laundry_Hisab_Premium_Blue_White_Green.zip -d project
           cp -R project/. .
