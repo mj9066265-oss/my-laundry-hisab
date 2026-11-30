@@ -29,7 +29,7 @@ jobs:
           ls project
           cp -R project/. .
 
-      - name: Set Java target 17
+            - name: Set Java target 17
         run: |
           cat > jvm17.gradle <<'EOF'
           allprojects {
@@ -37,9 +37,11 @@ jobs:
                   sourceCompatibility = '17'
                   targetCompatibility = '17'
               }
+              tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+                  kotlinOptions.jvmTarget = '17'
+              }
           }
           EOF
-
       - name: Build APK
         run: |
           if [ -f gradlew ]; then
